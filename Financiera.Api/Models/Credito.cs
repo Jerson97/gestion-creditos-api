@@ -2,7 +2,7 @@
 {
     public class Credito
     {
-        public string CodigoCredito { get; set; }
+        public string CodigoCredito { get; set; } = string.Empty;
         public Guid ClienteId { get; set; }
         public decimal MontoPrestamo { get; set; }
         public decimal TasaInteresMensual { get; set; }

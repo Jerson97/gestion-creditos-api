@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using Dapper;
 using Financiera.Api.Data;
+using Financiera.Api.DTOs;
 using Financiera.Api.Models;
 using Financiera.Api.Repositories.Interfaces;
 
@@ -33,25 +34,25 @@ namespace Financiera.Api.Repositories.Implementations
                 commandType: CommandType.StoredProcedure);
         }
 
-        public async Task<IEnumerable<Credito>> GetAllAsync()
+        public async Task<IEnumerable<CreditoResponseDto>> GetAllAsync()
         {
             using var connection = _connectionFactory.CreateConnection();
 
-            var creditos = await connection.QueryAsync<Credito>(
+            var creditos = await connection.QueryAsync<CreditoResponseDto>(
                 "sp_Credito_GetAll",
                 commandType: CommandType.StoredProcedure);
 
             return creditos;
         }
 
-        public async Task<Credito?> GetByCodigoAsync(string codigoCredito)
+        public async Task<CreditoResponseDto?> GetByCodigoAsync(string codigoCredito)
         {
             using var connection = _connectionFactory.CreateConnection();
 
             var parameters = new DynamicParameters();
             parameters.Add("@CodigoCredito", codigoCredito, DbType.String);
 
-            var credito = await connection.QueryFirstOrDefaultAsync<Credito>(
+            var credito = await connection.QueryFirstOrDefaultAsync<CreditoResponseDto>(
                 "sp_Credito_GetByCodigo",
                 parameters,
                 commandType: CommandType.StoredProcedure);
@@ -59,14 +60,14 @@ namespace Financiera.Api.Repositories.Implementations
             return credito;
         }
 
-        public async Task<IEnumerable<Credito>> GetByClienteIdAsync(Guid clienteId)
+        public async Task<IEnumerable<CreditoResponseDto>> GetByClienteIdAsync(Guid clienteId)
         {
             using var connection = _connectionFactory.CreateConnection();
 
             var parameters = new DynamicParameters();
             parameters.Add("@ClienteId", clienteId, DbType.Guid);
 
-            var creditos = await connection.QueryAsync<Credito>(
+            var creditos = await connection.QueryAsync<CreditoResponseDto>(
                 "sp_Credito_GetByClienteId",
                 parameters,
                 commandType: CommandType.StoredProcedure);

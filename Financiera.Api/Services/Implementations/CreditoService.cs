@@ -42,6 +42,8 @@ namespace Financiera.Api.Services.Implementations
             {
                 CodigoCredito = c.CodigoCredito,
                 ClienteId = c.ClienteId,
+                NombreCliente = c.NombreCliente,
+                DniCliente = c.DniCliente,
                 MontoPrestamo = c.MontoPrestamo,
                 TasaInteresMensual = c.TasaInteresMensual,
                 PlazoMeses = c.PlazoMeses,
@@ -57,19 +59,15 @@ namespace Financiera.Api.Services.Implementations
         {
             var creditos = await _creditoRepository.GetByClienteIdAsync(clienteId);
 
-            var resultado = creditos.Select(c => new CreditoResponseDto
+            foreach (var credito in creditos)
             {
-                CodigoCredito = c.CodigoCredito,
-                ClienteId = c.ClienteId,
-                MontoPrestamo = c.MontoPrestamo,
-                TasaInteresMensual = c.TasaInteresMensual,
-                PlazoMeses = c.PlazoMeses,
-                FechaOtorgamiento = c.FechaOtorgamiento,
-                Estado = c.Estado,
-                CuotaMensual = CalcularCuota(c.MontoPrestamo, c.TasaInteresMensual, c.PlazoMeses)
-            });
+                credito.CuotaMensual = CalcularCuota(
+                    credito.MontoPrestamo,
+                    credito.TasaInteresMensual,
+                    credito.PlazoMeses);
+            }
 
-            return resultado;
+            return creditos;
         }
 
         private string GenerarCodigoCredito()
@@ -139,20 +137,12 @@ namespace Financiera.Api.Services.Implementations
             if (credito == null)
                 return null;
 
-            return new CreditoResponseDto
-            {
-                CodigoCredito = credito.CodigoCredito,
-                ClienteId = credito.ClienteId,
-                MontoPrestamo = credito.MontoPrestamo,
-                TasaInteresMensual = credito.TasaInteresMensual,
-                PlazoMeses = credito.PlazoMeses,
-                FechaOtorgamiento = credito.FechaOtorgamiento,
-                Estado = credito.Estado,
-                CuotaMensual = CalcularCuota(
-                    credito.MontoPrestamo,
-                    credito.TasaInteresMensual,
-                    credito.PlazoMeses)
-            };
+            credito.CuotaMensual = CalcularCuota(
+            credito.MontoPrestamo,
+            credito.TasaInteresMensual,
+            credito.PlazoMeses);
+
+            return credito;
         }
     }
 }

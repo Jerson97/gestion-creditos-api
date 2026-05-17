@@ -18,13 +18,23 @@ namespace Financiera.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> CrearCredito([FromBody] CreditoCreateDto dto)
         {
-            var codigoCredito = await _creditoService.CrearCreditoAsync(dto);
-
-            return Ok(new
+            try
             {
-                mensaje = "Crédito registrado correctamente.",
-                codigoCredito = codigoCredito
-            });
+                var codigoCredito = await _creditoService.CrearCreditoAsync(dto);
+
+                return Ok(new
+                {
+                    mensaje = "Crédito registrado correctamente.",
+                    codigoCredito = codigoCredito
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    mensaje = ex.Message
+                });
+            }
         }
 
         [HttpGet]

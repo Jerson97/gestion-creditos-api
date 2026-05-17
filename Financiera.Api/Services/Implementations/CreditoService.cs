@@ -16,6 +16,21 @@ namespace Financiera.Api.Services.Implementations
 
         public async Task<string> CrearCreditoAsync(CreditoCreateDto dto)
         {
+            if (dto.ClienteId == Guid.Empty)
+                throw new Exception("Debe seleccionar un cliente.");
+
+            if (dto.MontoPrestamo <= 0)
+                throw new Exception("El monto del préstamo debe ser mayor a cero.");
+
+            if (dto.TasaInteresMensual <= 0)
+                throw new Exception("La tasa de interés mensual debe ser mayor a cero.");
+
+            if (dto.PlazoMeses <= 0)
+                throw new Exception("El plazo en meses debe ser mayor a cero.");
+
+            if (dto.FechaOtorgamiento == default)
+                throw new Exception("La fecha de otorgamiento es obligatoria.");
+
             var codigoCredito = GenerarCodigoCredito();
 
             var credito = new Credito

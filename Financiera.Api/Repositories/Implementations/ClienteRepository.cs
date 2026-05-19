@@ -57,5 +57,18 @@ namespace Financiera.Api.Repositories.Implementations
 
             return cliente;
         }
+
+        public async Task DesactivarAsync(Guid id)
+        {
+            using var connection = _connectionFactory.CreateConnection();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@Id", id, DbType.Guid);
+
+            await connection.ExecuteAsync(
+                "sp_Cliente_Desactivar",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+        }
     }
 }

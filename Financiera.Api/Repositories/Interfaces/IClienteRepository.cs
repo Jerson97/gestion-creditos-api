@@ -7,5 +7,6 @@ namespace Financiera.Api.Repositories.Interfaces
         Task InsertAsync(Cliente cliente);
         Task<IEnumerable<Cliente>> GetAllAsync();
         Task<Cliente?> GetByIdAsync(Guid id);
+        Task DesactivarAsync(Guid id);
     }
 }

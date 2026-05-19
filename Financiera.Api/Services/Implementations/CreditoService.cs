@@ -8,16 +8,23 @@ namespace Financiera.Api.Services.Implementations
     public class CreditoService : ICreditoService
     {
         private readonly ICreditoRepository _creditoRepository;
+        private readonly IClienteRepository _clienteRepository;
 
-        public CreditoService(ICreditoRepository creditoRepository)
+        public CreditoService(ICreditoRepository creditoRepository, IClienteRepository clienteRepository)
         {
             _creditoRepository = creditoRepository;
+            _clienteRepository = clienteRepository;
         }
 
         public async Task<string> CrearCreditoAsync(CreditoCreateDto dto)
         {
             if (dto.ClienteId == Guid.Empty)
                 throw new Exception("Debe seleccionar un cliente.");
+
+            var cliente = await _clienteRepository.GetByIdAsync(dto.ClienteId);
+
+            if (cliente is null)
+                throw new Exception("El cliente indicado no existe.");
 
             if (dto.MontoPrestamo <= 0)
                 throw new Exception("El monto del préstamo debe ser mayor a cero.");

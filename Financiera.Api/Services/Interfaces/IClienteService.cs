@@ -8,5 +8,6 @@ namespace Financiera.Api.Services.Interfaces
         Task CrearClienteAsync(ClienteCreateDto dto);
         Task<IEnumerable<Cliente>> ObtenerClientesAsync();
         Task<Cliente?> ObtenerClientePorIdAsync(Guid id);
+        Task DesactivarClienteAsync(Guid id);
     }
 }

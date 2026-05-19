@@ -18,8 +18,22 @@ namespace Financiera.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> CrearCliente([FromBody] ClienteCreateDto dto)
         {
-            await _clienteService.CrearClienteAsync(dto);
-            return Ok(new { message = "Cliente registrado correctamente." });
+            try
+            {
+                await _clienteService.CrearClienteAsync(dto);
+
+                return Ok(new
+                {
+                    mensaje = "Cliente registrado correctamente."
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    mensaje = ex.Message
+                });
+            }
         }
 
         [HttpGet]
@@ -38,6 +52,27 @@ namespace Financiera.Api.Controllers
                 return NotFound(new { message = "Cliente no encontrado." });
 
             return Ok(cliente);
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> DesactivarCliente(Guid id)
+        {
+            try
+            {
+                await _clienteService.DesactivarClienteAsync(id);
+
+                return Ok(new
+                {
+                    mensaje = "Cliente desactivado correctamente."
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    mensaje = ex.Message
+                });
+            }
         }
     }
 }
